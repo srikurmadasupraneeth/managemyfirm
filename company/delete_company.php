@@ -1,15 +1,13 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = $_GET['id'];
-$sql = "DELETE FROM companies WHERE id='$id'";
+$companies = $db->companies;
+$deleteResult = $companies->deleteOne(['_id' => new MongoDB\BSON\ObjectId($id)]);
 
-if ($conn->query($sql) === TRUE) {
+if ($deleteResult->getDeletedCount() > 0) {
   echo "Company deleted successfully!";
 } else {
-  echo "Error deleting record: " . $conn->error;
+  echo "No company found with that ID.";
 }
-
-$conn->close();
 ?>
-

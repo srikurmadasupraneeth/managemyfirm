@@ -1,38 +1,32 @@
 <?php
-include 'db.php';
+include '../db.php';
 
-$customer_id = $_GET['customer_id'];
-$status = $_GET['status'];
-$sql = "SELECT conv.*, cust.first_name, cust.last_name, comp.name AS company_name
-        FROM conversations conv
-        LEFT JOIN customers cust ON conv.customer_id = cust.id
-        LEFT JOIN companies comp ON cust.company_id = comp.id
-        WHERE 1=1";
+$customer_id = $_GET['customer_id'] ?? '';
+$status = $_GET['status'] ?? '';
+$conversations = $db->conversations;
+$customers = $db->customers;
+$companies = $db->companies;
 
+$query = [];
 if (!empty($customer_id)) {
-  $sql .= " AND conv.customer_id = '$customer_id'";
+  $query['customer_id'] = new MongoDB\BSON\ObjectId($customer_id);
 }
-
 if (!empty($status)) {
-  $sql .= " AND conv.status = '$status'";
+  $query['status'] = $status;
 }
 
-$sql .= " ORDER BY conv.id DESC";
+$results = $conversations->find($query, ['sort' => ['_id' => -1]]);
 
-$result = $conn->query($sql);
+echo "<h2>All Conversations</h2>";
 
-if ($result->num_rows > 0) {
-  echo "<h2>All Conversations</h2>";
-  while ($row = $result->fetch_assoc()) {
-    echo "Conv ID: " . $row['conv_id'] . " | ";
-    echo "Customer: " . $row['first_name'] . " " . $row['last_name'] . " | ";
-    echo "Company: " . $row['company_name'] . " | ";
-    echo "Status: " . $row['status'] . " | ";
-    echo "Reminder: " . $row['reminder_date'] . "<br>";
-  }
-} else {
-  echo "No conversations found!";
+foreach ($results as $conv) {
+  $cust = $customers->findOne(['_id' => $conv->customer_id]);
+  $company = $companies->findOne(['_id' => $cust->company_id]);
+
+  echo "Conv ID: " . $conv->conv_id . " | ";
+  echo "Customer: " . $cust->first_name . " " . $cust->last_name . " | ";
+  echo "Company: " . ($company ? $company->name : 'N/A') . " | ";
+  echo "Reminder: " . $conv->reminder_date . " | ";
+  echo "Status: " . $conv->status . "<br>";
 }
-
-$conn->close();
 ?>

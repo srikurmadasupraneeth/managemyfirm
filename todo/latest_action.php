@@ -1,31 +1,34 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $customer_id = $_GET['customer_id'];
 $today = date('Y-m-d');
-$sql = "SELECT act.*, cust.first_name, cust.last_name, comp.name AS company_name
-        FROM action_items act
-        LEFT JOIN customers cust ON act.customer_id = cust.id
-        LEFT JOIN companies comp ON cust.company_id = comp.id
-        WHERE act.customer_id = '$customer_id'
-        AND act.action_date >= '$today'
-        ORDER BY act.action_date ASC
-        LIMIT 1";
 
-$result = $conn->query($sql);
+$action_items = $db->action_items;
+$customers = $db->customers;
+$companies = $db->companies;
 
-if ($result->num_rows > 0) {
-  $row = $result->fetch_assoc();
+// find next upcoming action item 
+$action = $action_items->findOne(
+  [
+    'customer_id' => new MongoDB\BSON\ObjectId($customer_id),
+    'action_date' => ['$gte' => $today]
+  ],
+  ['sort' => ['action_date' => 1]]
+);
+
+if ($action) {
+  $cust = $customers->findOne(['_id' => $action->customer_id]);
+  $company = $companies->findOne(['_id' => $cust->company_id]);
+
   echo "<h3>Upcoming Action Item</h3>";
-  echo "<b>Action ID:</b> " . $row['action_id'] . "<br>";
-  echo "<b>Customer:</b> " . $row['first_name'] . " " . $row['last_name'] . "<br>";
-  echo "<b>Company:</b> " . $row['company_name'] . "<br>";
-  echo "<b>Message:</b> " . $row['message'] . "<br>";
-  echo "<b>Action Date:</b> " . $row['action_date'] . "<br>";
-  echo "<b>Status:</b> " . $row['status'] . "<br>";
+  echo "<b>Action ID:</b> " . $action->action_id . "<br>";
+  echo "<b>Customer:</b> " . $cust->first_name . " " . $cust->last_name . "<br>";
+  echo "<b>Company:</b> " . ($company ? $company->name : 'N/A') . "<br>";
+  echo "<b>Message:</b> " . $action->message . "<br>";
+  echo "<b>Action Date:</b> " . $action->action_date . "<br>";
+  echo "<b>Status:</b> " . $action->status . "<br>";
 } else {
   echo "No upcoming action item found for this customer.";
 }
-
-$conn->close();
 ?>

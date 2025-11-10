@@ -1,12 +1,11 @@
 <?php
-$host = "localhost";
-$user = "root";     
-$pass = "testing@123";         
-$dbname = "test_db"; 
+require 'vendor/autoload.php'; 
 
-$conn = new mysqli($host, $user, $pass, $dbname);
-
-if ($conn->connect_error) {
-  die("Connection failed: " . $conn->connect_error);
+try {
+  $client = new MongoDB\Client("mongodb://localhost:27017");
+  $db = $client->selectDatabase('test_db');
+} catch (Exception $e) {
+  die("MongoDB connection failed: " . $e->getMessage());
 }
 ?>
+

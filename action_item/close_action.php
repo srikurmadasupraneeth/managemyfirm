@@ -1,14 +1,17 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = $_GET['id'];
-$sql = "UPDATE action_items SET status='closed' WHERE id='$id'";
+$action_items = $db->action_items;
 
-if ($conn->query($sql) === TRUE) {
+$result = $action_items->updateOne(
+  ['_id' => new MongoDB\BSON\ObjectId($id)],
+  ['$set' => ['status' => 'closed']]
+);
+
+if ($result->getModifiedCount() > 0) {
   echo "Action item closed successfully!";
 } else {
-  echo "Error closing action item: " . $conn->error;
+  echo "Action item not found or already closed.";
 }
-
-$conn->close();
 ?>

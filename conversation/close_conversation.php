@@ -1,14 +1,17 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = $_GET['id'];
-$sql = "UPDATE conversations SET status='closed' WHERE id='$id'";
 
-if ($conn->query($sql) === TRUE) {
+$conversations = $db->conversations;
+$result = $conversations->updateOne(
+  ['_id' => new MongoDB\BSON\ObjectId($id)],
+  ['$set' => ['status' => 'closed']]
+);
+
+if ($result->getModifiedCount() > 0) {
   echo "Conversation closed successfully!";
 } else {
-  echo "Error closing conversation: " . $conn->error;
+  echo "Conversation not found or already closed.";
 }
-
-$conn->close();
 ?>

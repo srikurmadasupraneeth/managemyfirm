@@ -1,14 +1,13 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = $_GET['id'];
-$sql = "DELETE FROM action_items WHERE id='$id'";
+$action_items = $db->action_items;
+$result = $action_items->deleteOne(['_id' => new MongoDB\BSON\ObjectId($id)]);
 
-if ($conn->query($sql) === TRUE) {
+if ($result->getDeletedCount() > 0) {
   echo "Action item deleted successfully!";
 } else {
-  echo "Error deleting action item: " . $conn->error;
+  echo "Action item not found!";
 }
-
-$conn->close();
 ?>

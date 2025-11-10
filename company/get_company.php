@@ -1,22 +1,18 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = $_GET['id'];
-$sql = "SELECT * FROM companies WHERE id='$id'";
-$result = $conn->query($sql);
+$companies = $db->companies;
+$company = $companies->findOne(['_id' => new MongoDB\BSON\ObjectId($id)]);
 
-if ($result->num_rows > 0) {
-  $row = $result->fetch_assoc();
+if ($company) {
   echo "<h2>Company Details</h2>";
-  echo "ID: " . $row['id'] . "<br>";
-  echo "Name: " . $row['name'] . "<br>";
-  echo "Website: " . $row['website'] . "<br>";
-  echo "Phone: " . $row['phone'] . "<br>";
-  echo "Support Email: " . $row['support_email'] . "<br>";
+  echo "ID: " . $company->_id . "<br>";
+  echo "Name: " . $company->name . "<br>";
+  echo "Website: " . $company->website . "<br>";
+  echo "Phone: " . $company->phone . "<br>";
+  echo "Support Email: " . $company->support_email . "<br>";
 } else {
   echo "Company not found!";
 }
-
-$conn->close();
 ?>
-

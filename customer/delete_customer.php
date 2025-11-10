@@ -1,14 +1,14 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = $_GET['id'];
-$sql = "DELETE FROM customers WHERE id='$id'";
+$customers = $db->customers;
+$result = $customers->deleteOne(['_id' => new MongoDB\BSON\ObjectId($id)]);
 
-if ($conn->query($sql) === TRUE) {
+if ($result->getDeletedCount() > 0) {
   echo "Customer deleted successfully!";
 } else {
-  echo "Error deleting customer: " . $conn->error;
+  echo "Customer not found!";
 }
-
-$conn->close();
 ?>
+

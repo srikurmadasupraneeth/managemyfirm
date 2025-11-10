@@ -1,28 +1,31 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $search = $_GET['search'];
-$sql = "SELECT c.*, comp.name AS company_name 
-        FROM customers c 
-        LEFT JOIN companies comp ON c.company_id = comp.id 
-        WHERE c.first_name LIKE '%$search%' 
-        OR c.last_name LIKE '%$search%' 
-        OR c.middle_name LIKE '%$search%'";
-$result = $conn->query($sql);
+$customers = $db->customers;
+$companies = $db->companies;
 
-if ($result->num_rows > 0) {
-  echo "<h2>Search Results for '$search'</h2>";
-  while ($row = $result->fetch_assoc()) {
-    echo "ID: " . $row['id'] . " | ";
-    echo "Name: " . $row['first_name'] . " " . $row['middle_name'] . " " . $row['last_name'] . " | ";
-    echo "Company: " . $row['company_name'] . " | ";
-    echo "Email: " . $row['email'] . " | ";
-    echo "Gender: " . $row['gender'] . " | ";
-    echo "Status: " . $row['status'] . "<br>";
-  }
-} else {
-  echo "No customers found matching '$search'";
+// search by first, middle, or last name (case-insensitive)
+$query = [
+  '$or' => [
+    ['first_name' => ['$regex' => $search, '$options' => 'i']],
+    ['middle_name' => ['$regex' => $search, '$options' => 'i']],
+    ['last_name' => ['$regex' => $search, '$options' => 'i']]
+  ]
+];
+
+$results = $customers->find($query);
+
+echo "<h2>Search Results for '$search'</h2>";
+
+foreach ($results as $cust) {
+  $company = $companies->findOne(['_id' => $cust->company_id]);
+  $company_name = $company ? $company->name : 'N/A';
+
+  echo "Name: " . $cust->first_name . " " . $cust->middle_name . " " . $cust->last_name . " | ";
+  echo "Company: " . $company_name . " | ";
+  echo "Email: " . $cust->email . " | ";
+  echo "Gender: " . $cust->gender . " | ";
+  echo "Status: " . $cust->status . "<br>";
 }
-
-$conn->close();
 ?>

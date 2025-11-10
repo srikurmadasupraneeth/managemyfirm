@@ -1,27 +1,27 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = $_GET['id'];
-$sql = "SELECT c.*, comp.name AS company_name 
-        FROM customers c 
-        LEFT JOIN companies comp ON c.company_id = comp.id 
-        WHERE c.id='$id'";
-$result = $conn->query($sql);
+$customers = $db->customers;
+$companies = $db->companies;
 
-if ($result->num_rows > 0) {
-  $row = $result->fetch_assoc();
+// get the customer
+$customer = $customers->findOne(['_id' => new MongoDB\BSON\ObjectId($id)]);
+
+if ($customer) {
+  // get the company name first 
+  $company = $companies->findOne(['_id' => $customer->company_id]);
+  $company_name = $company ? $company->name : 'N/A';
+
   echo "<h2>Customer Details</h2>";
-  echo "ID: " . $row['id'] . "<br>";
-  echo "First Name: " . $row['first_name'] . "<br>";
-  echo "Middle Name: " . $row['middle_name'] . "<br>";
-  echo "Last Name: " . $row['last_name'] . "<br>";
-  echo "Company: " . $row['company_name'] . "<br>";
-  echo "Email: " . $row['email'] . "<br>";
-  echo "Gender: " . $row['gender'] . "<br>";
-  echo "Status: " . $row['status'] . "<br>";
+  echo "First Name: " . $customer->first_name . "<br>";
+  echo "Middle Name: " . $customer->middle_name . "<br>";
+  echo "Last Name: " . $customer->last_name . "<br>";
+  echo "Company: " . $company_name . "<br>";
+  echo "Email: " . $customer->email . "<br>";
+  echo "Gender: " . $customer->gender . "<br>";
+  echo "Status: " . $customer->status . "<br>";
 } else {
   echo "Customer not found!";
 }
-
-$conn->close();
 ?>

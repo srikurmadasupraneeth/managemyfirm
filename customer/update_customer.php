@@ -1,5 +1,5 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = $_POST['id'];
 $first_name = $_POST['first_name'];
@@ -10,30 +10,35 @@ $email = $_POST['email'];
 $gender = $_POST['gender'];
 $status = $_POST['status'];
 
-// check if email already exists for another customer
-$checkEmail = "SELECT * FROM customers WHERE email='$email' AND id != '$id'";
-$result = $conn->query($checkEmail);
+$customers = $db->customers;
 
-if ($result->num_rows > 0) {
+// check if email already exists for another customer
+$existing = $customers->findOne([
+  'email' => $email,
+  '_id' => ['$ne' => new MongoDB\BSON\ObjectId($id)]
+]);
+
+if ($existing) {
   die("Error: Email already used by another customer!");
 }
 
-// update record
-$sql = "UPDATE customers SET 
-        first_name='$first_name',
-        last_name='$last_name',
-        middle_name='$middle_name',
-        company_id='$company_id',
-        email='$email',
-        gender='$gender',
-        status='$status'
-        WHERE id='$id'";
+// update customer
+$result = $customers->updateOne(
+  ['_id' => new MongoDB\BSON\ObjectId($id)],
+  ['$set' => [
+    'first_name' => $first_name,
+    'last_name' => $last_name,
+    'middle_name' => $middle_name,
+    'company_id' => new MongoDB\BSON\ObjectId($company_id),
+    'email' => $email,
+    'gender' => $gender,
+    'status' => $status
+  ]]
+);
 
-if ($conn->query($sql) === TRUE) {
+if ($result->getModifiedCount() > 0) {
   echo "Customer updated successfully!";
 } else {
-  echo "Error updating record: " . $conn->error;
+  echo "No changes made or invalid ID.";
 }
-
-$conn->close();
 ?>

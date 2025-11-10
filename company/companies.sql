@@ -1,7 +1,0 @@
-CREATE TABLE companies (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(100) NOT NULL,
-  website VARCHAR(255),
-  phone VARCHAR(20),
-  support_email VARCHAR(100) UNIQUE,
-);

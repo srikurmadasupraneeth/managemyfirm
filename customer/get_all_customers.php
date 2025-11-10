@@ -1,25 +1,19 @@
 <?php
-include 'db.php';
+include '../db.php';
 
-$sql = "SELECT c.*, comp.name AS company_name 
-        FROM customers c 
-        LEFT JOIN companies comp ON c.company_id = comp.id 
-        ORDER BY c.id DESC";
-$result = $conn->query($sql);
+$customers = $db->customers->find([], ['sort' => ['_id' => -1]]);
+$companies = $db->companies;
 
-if ($result->num_rows > 0) {
-  echo "<h2>All Customers</h2>";
-  while ($row = $result->fetch_assoc()) {
-    echo "ID: " . $row['id'] . " | ";
-    echo "Name: " . $row['first_name'] . " " . $row['middle_name'] . " " . $row['last_name'] . " | ";
-    echo "Company: " . $row['company_name'] . " | ";
-    echo "Email: " . $row['email'] . " | ";
-    echo "Gender: " . $row['gender'] . " | ";
-    echo "Status: " . $row['status'] . "<br>";
-  }
-} else {
-  echo "No customers found!";
+echo "<h2>All Customers</h2>";
+
+foreach ($customers as $cust) {
+  $company = $companies->findOne(['_id' => $cust->company_id]);
+  $company_name = $company ? $company->name : 'N/A';
+
+  echo "Name: " . $cust->first_name . " " . $cust->middle_name . " " . $cust->last_name . " | ";
+  echo "Company: " . $company_name . " | ";
+  echo "Email: " . $cust->email . " | ";
+  echo "Gender: " . $cust->gender . " | ";
+  echo "Status: " . $cust->status . "<br>";
 }
-
-$conn->close();
 ?>

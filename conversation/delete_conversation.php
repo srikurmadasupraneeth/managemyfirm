@@ -1,14 +1,13 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $id = $_GET['id'];
-$sql = "DELETE FROM conversations WHERE id='$id'";
+$conversations = $db->conversations;
+$result = $conversations->deleteOne(['_id' => new MongoDB\BSON\ObjectId($id)]);
 
-if ($conn->query($sql) === TRUE) {
+if ($result->getDeletedCount() > 0) {
   echo "Conversation deleted successfully!";
 } else {
-  echo "Error deleting conversation: " . $conn->error;
+  echo "No conversation found with that ID.";
 }
-
-$conn->close();
 ?>

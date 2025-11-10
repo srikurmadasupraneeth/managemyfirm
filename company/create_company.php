@@ -1,28 +1,30 @@
 <?php
-include 'db.php';
+include '../db.php';
 
 $name = $_POST['name'];
 $website = $_POST['website'];
 $phone = $_POST['phone'];
 $support_email = $_POST['support_email'];
+$companies = $db->companies;
 
 // check if email already exists
-$checkEmail = "SELECT * FROM companies WHERE support_email='$support_email'";
-$result = $conn->query($checkEmail);
+$existing = $companies->findOne(['support_email' => $support_email]);
 
-if ($result->num_rows > 0) {
-  die("Email already exists, use a differnet email for loggin in");
+if ($existing) {
+  die("Error: Email already exists!");
 }
 
-// inserting values to the companies
-$sql = "INSERT INTO companies (name, website, phone, support_email)
-        VALUES ('$name', '$website', '$phone', '$support_email')";
+// insert new company
+$insertResult = $companies->insertOne([
+  'name' => $name,
+  'website' => $website,
+  'phone' => $phone,
+  'support_email' => $support_email
+]);
 
-if ($conn->query($sql) === TRUE) {
+if ($insertResult->getInsertedCount() > 0) {
   echo "Company created successfully!";
 } else {
-  echo "Company is alreday registered, please check it " . $conn->error;
+  echo "Error creating company.";
 }
-
-$conn->close();
 ?>

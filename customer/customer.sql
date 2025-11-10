@@ -7,5 +7,4 @@ CREATE TABLE customers (
   email VARCHAR(100) UNIQUE,
   gender VARCHAR(10),
   status ENUM('active', 'conversation', 'action') DEFAULT 'active',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

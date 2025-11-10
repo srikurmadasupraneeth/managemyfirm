@@ -5,5 +5,4 @@ CREATE TABLE action_items (
   message TEXT,
   action_date DATE,
   status ENUM('active', 'closed') DEFAULT 'active',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

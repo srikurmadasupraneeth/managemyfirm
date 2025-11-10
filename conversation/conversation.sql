@@ -5,5 +5,4 @@ CREATE TABLE conversations (
   message TEXT,
   reminder_date DATE,
   status ENUM('active', 'closed') DEFAULT 'active',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

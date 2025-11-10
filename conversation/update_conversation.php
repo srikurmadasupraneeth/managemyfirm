@@ -11,9 +11,9 @@ $sql = "UPDATE conversations
         WHERE id='$id'";
 
 if ($conn->query($sql) === TRUE) {
-  echo "✅ Conversation updated successfully!";
+  echo "Conversation updated successfully!";
 } else {
-  echo "❌ Error updating conversation: " . $conn->error;
+  echo "Error updating conversation: " . $conn->error;
 }
 
 $conn->close();

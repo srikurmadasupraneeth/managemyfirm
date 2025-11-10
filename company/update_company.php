@@ -24,9 +24,9 @@ $sql = "UPDATE companies SET
         WHERE id='$id'";
 
 if ($conn->query($sql) === TRUE) {
-  echo "✅ Company updated successfully!";
+  echo "Company updated successfully!";
 } else {
-  echo "❌ Error updating record: " . $conn->error;
+  echo "Error updating record: " . $conn->error;
 }
 
 $conn->close();

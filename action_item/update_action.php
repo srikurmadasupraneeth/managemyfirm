@@ -11,9 +11,9 @@ $sql = "UPDATE action_items
         WHERE id='$id'";
 
 if ($conn->query($sql) === TRUE) {
-  echo "✅ Action item updated successfully!";
+  echo "Action item updated successfully!";
 } else {
-  echo "❌ Error updating action item: " . $conn->error;
+  echo "Error updating action item: " . $conn->error;
 }
 
 $conn->close();

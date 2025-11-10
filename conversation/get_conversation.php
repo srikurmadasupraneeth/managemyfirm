@@ -19,7 +19,7 @@ if ($result->num_rows > 0) {
   echo "Reminder Date: " . $row['reminder_date'] . "<br>";
   echo "Status: " . $row['status'] . "<br>";
 } else {
-  echo "❌ Conversation not found!";
+  echo "Conversation not found!";
 }
 
 $conn->close();

@@ -19,7 +19,7 @@ if ($result->num_rows > 0) {
   echo "Action Date: " . $row['action_date'] . "<br>";
   echo "Status: " . $row['status'] . "<br>";
 } else {
-  echo "❌ Action item not found!";
+  echo "Action item not found!";
 }
 
 $conn->close();

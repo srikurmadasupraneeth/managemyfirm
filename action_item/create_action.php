@@ -18,9 +18,9 @@ $sql = "INSERT INTO action_items (action_id, customer_id, message, action_date, 
         VALUES ('$new_action_id', '$customer_id', '$message', '$action_date', '$status')";
 
 if ($conn->query($sql) === TRUE) {
-  echo "✅ Action item created successfully! (action_id: $new_action_id)";
+  echo "Action item created successfully! (action_id: $new_action_id)";
 } else {
-  echo "❌ Error: " . $conn->error;
+  echo "Error: " . $conn->error;
 }
 
 $conn->close();

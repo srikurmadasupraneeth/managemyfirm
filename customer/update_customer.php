@@ -30,9 +30,9 @@ $sql = "UPDATE customers SET
         WHERE id='$id'";
 
 if ($conn->query($sql) === TRUE) {
-  echo "✅ Customer updated successfully!";
+  echo "Customer updated successfully!";
 } else {
-  echo "❌ Error updating record: " . $conn->error;
+  echo "Error updating record: " . $conn->error;
 }
 
 $conn->close();

@@ -22,9 +22,9 @@ $sql = "INSERT INTO customers (first_name, last_name, middle_name, company_id,su
         VALUES ('$first_name', '$last_name', '$middle_name', '$company_id', '$support_email', '$gender', '$status')";
 
 if ($conn->query($sql) === TRUE) {
-  echo "✅ Customer created successfully!";
+  echo "Customer created successfully!";
 } else {
-  echo "❌ Error: " . $conn->error;
+  echo "Error: " . $conn->error;
 }
 
 $conn->close();

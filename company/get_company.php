@@ -14,7 +14,7 @@ if ($result->num_rows > 0) {
   echo "Phone: " . $row['phone'] . "<br>";
   echo "Support Email: " . $row['support_email'] . "<br>";
 } else {
-  echo "❌ Company not found!";
+  echo "Company not found!";
 }
 
 $conn->close();

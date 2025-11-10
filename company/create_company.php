@@ -19,7 +19,7 @@ $sql = "INSERT INTO companies (name, website, phone, support_email)
         VALUES ('$name', '$website', '$phone', '$support_email')";
 
 if ($conn->query($sql) === TRUE) {
-  echo "✅ Company created successfully!";
+  echo "Company created successfully!";
 } else {
   echo "Company is alreday registered, please check it " . $conn->error;
 }

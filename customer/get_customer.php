@@ -20,7 +20,7 @@ if ($result->num_rows > 0) {
   echo "Gender: " . $row['gender'] . "<br>";
   echo "Status: " . $row['status'] . "<br>";
 } else {
-  echo "❌ Customer not found!";
+  echo "Customer not found!";
 }
 
 $conn->close();

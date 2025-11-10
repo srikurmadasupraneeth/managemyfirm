@@ -5,9 +5,9 @@ $id = $_GET['id'];
 $sql = "DELETE FROM customers WHERE id='$id'";
 
 if ($conn->query($sql) === TRUE) {
-  echo "✅ Customer deleted successfully!";
+  echo "Customer deleted successfully!";
 } else {
-  echo "❌ Error deleting customer: " . $conn->error;
+  echo "Error deleting customer: " . $conn->error;
 }
 
 $conn->close();

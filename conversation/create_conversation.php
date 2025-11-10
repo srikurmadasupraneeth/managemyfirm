@@ -18,9 +18,9 @@ $sql = "INSERT INTO conversations (conv_id, customer_id, message, reminder_date,
         VALUES ('$new_conv_id', '$customer_id', '$message', '$reminder_date', '$status')";
 
 if ($conn->query($sql) === TRUE) {
-  echo "✅ Conversation created successfully! (conv_id: $new_conv_id)";
+  echo "Conversation created successfully! (conv_id: $new_conv_id)";
 } else {
-  echo "❌ Error: " . $conn->error;
+  echo "Error: " . $conn->error;
 }
 
 $conn->close();
